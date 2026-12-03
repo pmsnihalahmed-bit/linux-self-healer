@@ -1,0 +1,6 @@
+[Unit]
+Description=Run Health Watchdog Script
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/health-watchdog.sh

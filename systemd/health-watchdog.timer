@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Health Watchdog every one minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
