@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-TAG="healthy-watchdog"
+TAG="health-watchdog"
 
 # check if the public health endpoint is responding
 
@@ -17,7 +17,7 @@ if ! curl -sf --max-time 3 http://127.0.0.1/health > /dev/null; then
 
 	if ! systemctl is-active --quiet nginx; then
 		systemctl restart nginx 
-		logger -t "$TAG" "CRITICIAL: nginx was down. Restarted."
+		logger -t "$TAG" "CRITICAL: nginx was down. Restarted."
 		FIXED=1
 	fi
 	if [[ "$FIXED" -eq 0 ]]; then
