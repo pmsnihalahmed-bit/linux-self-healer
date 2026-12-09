@@ -1,0 +1,33 @@
+name: CI - Lint, Build and Health Test
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+      - name: Lint Bash scripts with ShellCheck
+        run: shellcheck scripts/faults/*.sh scripts/recovery/*.sh
+      - name: Validate python syntax
+        run: python3 -m py_compile app/server.py
+      - name: Build and start Docker Compose stack
+        run: docker compose up -d --build
+      - name: Verify nginx reverse proxy and health endpoint
+        run: | 
+          response=$(curl -sf http://127.0.0.1:8081/health)
+          echo "Endpoint response: $response"
+          test "$response" = "healthy"
+      - name: Dump Container logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Cleanup containers
+        if: always()
+        run: docker compose down -v
