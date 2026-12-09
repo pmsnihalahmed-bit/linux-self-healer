@@ -1,4 +1,8 @@
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+
+HOST = os.getenv("HOST", "127.0.0.1")
+PORT = int(os.getenv("PORT", "8080")
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -11,4 +15,6 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
 
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
+    server = HTTPServer((HOST, PORT), HealthHandler)
+    print(f"Listening on {HOST}:{PORT}", flush=True)
+    server.serve_forever()
